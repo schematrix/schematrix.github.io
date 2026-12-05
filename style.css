@@ -1528,7 +1528,8 @@ footer p { color: var(--text-dim-navy); font-size: 13px; }
 .hd-req { color: var(--accent); }
 
 .hd-field input,
-.hd-field select {
+.hd-field select,
+.hd-field textarea {
   width: 100%;
   padding: 12px 14px;
   font: inherit; font-size: 15px;
@@ -1540,7 +1541,9 @@ footer p { color: var(--text-dim-navy); font-size: 13px; }
   transition: border-color var(--ease);
 }
 .hd-field input:focus,
-.hd-field select:focus { border-color: var(--navy); }
+.hd-field select:focus,
+.hd-field textarea:focus { border-color: var(--navy); }
+.hd-field textarea { resize: vertical; min-height: 104px; line-height: 1.5; }
 
 .hd-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 

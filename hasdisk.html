@@ -9,7 +9,7 @@
   <meta property="og:title" content="HAS Disk | Schematrix" />
   <meta property="og:description" content="An offline survival, communication and navigation device. Now in development." />
   <meta property="og:image" content="https://schematrix.com.tr/images/hasdisk/hasdisk_logo.png" />
-  <link rel="stylesheet" href="./style.css?v=20261205-6" />
+  <link rel="stylesheet" href="./style.css?v=20261205-7" />
 </head>
 <body>
 
@@ -238,6 +238,11 @@
             </div>
           </div>
 
+          <div class="hd-field">
+            <label for="hdPhone" data-i18n="hd_f_phone">Phone (optional)</label>
+            <input id="hdPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+90 5xx xxx xx xx" data-i18n-placeholder="hd_f_phone_ph" />
+          </div>
+
           <div class="hd-row">
             <div class="hd-field">
               <label for="hdUse" data-i18n="hd_f_use">What would you use it for?</label>
@@ -267,6 +272,11 @@
             </div>
           </div>
 
+          <div class="hd-field">
+            <label for="hdIdea" data-i18n="hd_f_idea">Your ideas (optional)</label>
+            <textarea id="hdIdea" name="idea" rows="4" maxlength="1000" placeholder="What should HAS Disk do? Which shield do you want first? Anything goes." data-i18n-placeholder="hd_f_idea_ph"></textarea>
+          </div>
+
           <!-- honeypot, hidden from people -->
           <div class="hd-hp" aria-hidden="true">
             <label for="hdWebsite">Website</label>
@@ -275,7 +285,7 @@
 
           <label class="hd-consent">
             <input id="hdConsent" name="consent" type="checkbox" value="yes" required />
-            <span data-i18n="hd_f_consent">I agree that Schematrix may store my email and answers to contact me about HAS Disk. I can ask for them to be deleted at any time.</span>
+            <span data-i18n="hd_f_consent">I agree that Schematrix may store my contact details and answers to contact me about HAS Disk. I can ask for them to be deleted at any time.</span>
           </label>
 
           <button type="submit" class="btn btn-accent hd-submit" data-i18n="hd_f_submit">Join for Free</button>
@@ -300,8 +310,8 @@
     </div>
   </footer>
 
-  <script src="./i18n.js?v=20261205-8"></script>
+  <script src="./i18n.js?v=20261205-9"></script>
   <script src="./script.js?v=20261028-1"></script>
-  <script src="./hasdisk.js?v=20261205-2"></script>
+  <script src="./hasdisk.js?v=20261205-3"></script>
 </body>
 </html>

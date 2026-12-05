@@ -60,7 +60,7 @@
     }
 
     const payload = new URLSearchParams();
-    ['email', 'name', 'country'].forEach((k) => payload.append(k, String(data.get(k) || '').trim()));
+    ['email', 'name', 'country', 'phone', 'idea'].forEach((k) => payload.append(k, String(data.get(k) || '').trim()));
     /* Choices are stored as readable Turkish labels in the sheet */
     payload.append('use', LABELS.use[data.get('use')] || '');
     payload.append('price', LABELS.price[data.get('price')] || '');
