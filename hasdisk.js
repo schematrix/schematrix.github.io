@@ -6,8 +6,29 @@
    ═══════════════════════════════════════════ */
 (function () {
   /* Paste the Apps Script web app URL here (ends with /exec) */
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx_XLcOB9Jm4GdpPPzjakid16m7N6ewDuBL-qEbNe-AW1R_6MGMr-TGq24ghCoFSxMr/exec';
   const FALLBACK_EMAIL = 'theindustriesofengineering@gmail.com';
+
+  const LABELS = {
+    use: {
+      emergency: 'Acil durum ve afet çantası',
+      offgrid: 'Dağ evi, kamp, şebekeden uzak',
+      community: 'Okul, kütüphane, topluluk',
+      devboard: 'Geliştirme kartı',
+      hacking: 'Hacking ve güvenlik',
+      hobby: 'Teknoloji merakı',
+      gift: 'Hediye',
+      other: 'Diğer'
+    },
+    price: {
+      '10-12k': '10.000 - 12.000 TL',
+      '12-15k': '12.000 - 15.000 TL',
+      '15-18k': '15.000 - 18.000 TL',
+      '18-20k': '18.000 - 20.000 TL',
+      any: 'Ne olursa olsun alırım',
+      unsure: 'Emin değil'
+    }
+  };
 
   const form = document.getElementById('hdForm');
   if (!form) return;
@@ -39,7 +60,10 @@
     }
 
     const payload = new URLSearchParams();
-    ['email', 'name', 'country', 'use', 'price'].forEach((k) => payload.append(k, String(data.get(k) || '').trim()));
+    ['email', 'name', 'country'].forEach((k) => payload.append(k, String(data.get(k) || '').trim()));
+    /* Choices are stored as readable Turkish labels in the sheet */
+    payload.append('use', LABELS.use[data.get('use')] || '');
+    payload.append('price', LABELS.price[data.get('price')] || '');
     payload.append('consent', 'yes');
     payload.append('lang', lang());
     payload.append('page', location.pathname);
