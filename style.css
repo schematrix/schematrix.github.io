@@ -1650,3 +1650,17 @@ footer p { color: var(--text-dim-navy); font-size: 13px; }
   .hd-phase::before { left: -27px; width: 16px; height: 16px; }
   .hd-phase { padding: 18px; }
 }
+
+/* HAS Disk "free" badges */
+.hd-free {
+  list-style: none; padding: 0; margin: 0 0 22px;
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.hd-free li {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 700;
+  padding: 7px 14px; border-radius: 100px;
+  background: #C6FF00; color: var(--navy);
+}
+.hd-free li::before { content: '✓'; font-weight: 800; }
+.section-subtitle + .hd-free { margin-top: -8px; margin-bottom: 30px; }
