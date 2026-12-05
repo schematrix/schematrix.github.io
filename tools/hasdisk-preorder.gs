@@ -1,0 +1,66 @@
+/**
+ * HAS Disk pre-registration backend (Google Apps Script)
+ *
+ * Kurulum
+ * 1. Google Drive'da yeni bir Google E-Tablo aç (ör. "HAS Disk Ön Kayıt").
+ * 2. Uzantılar > Apps Script menüsünü aç, içindeki kodu sil, bu dosyanın tamamını yapıştır, kaydet.
+ * 3. Dağıt > Yeni dağıtım > tür olarak "Web uygulaması" seç.
+ *      Şu kullanıcı olarak yürüt  = Ben
+ *      Erişimi olanlar           = Herkes
+ *    Dağıt'a bas, izinleri onayla.
+ * 4. Verilen ".../exec" ile biten URL'yi kopyala ve hasdisk.js içindeki ENDPOINT değerine yapıştır.
+ *
+ * Kayıtlar "Ön Kayıtlar" sayfasına düşer. Aynı e-posta ikinci kez eklenmez.
+ * Kodu değiştirirsen Dağıt > Dağıtımları yönet > Düzenle > Yeni sürüm ile güncelle (URL aynı kalır).
+ */
+
+const SHEET_NAME = 'Ön Kayıtlar';
+const HEADERS = ['Tarih', 'E-posta', 'İsim', 'Ülke', 'Kullanım', 'Fiyat', 'Dil', 'Onay', 'Sayfa'];
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const p = (e && e.parameter) || {};
+    if (p.website) return json({ ok: true });
+
+    const email = String(p.email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
+      return json({ ok: false, error: 'email' });
+    }
+    if (p.consent !== 'yes') return json({ ok: false, error: 'consent' });
+
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(HEADERS);
+      sh.setFrozenRows(1);
+    }
+
+    const last = sh.getLastRow();
+    if (last > 1) {
+      const existing = sh.getRange(2, 2, last - 1, 1).getValues().flat();
+      if (existing.indexOf(email) !== -1) return json({ ok: true, duplicate: true });
+    }
+
+    sh.appendRow([new Date(), email, clean(p.name), clean(p.country), clean(p.use),
+                  clean(p.price), clean(p.lang), 'evet', clean(p.page)]);
+    return json({ ok: true });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet() {
+  return json({ ok: true, service: 'hasdisk-preorder' });
+}
+
+/* Keeps cells short and stops spreadsheet formulas from being injected */
+function clean(v) {
+  const s = String(v || '').trim().slice(0, 200);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+function json(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
