@@ -16,7 +16,7 @@
 
 const SHEET_ID = '1vofRIofx4_XrR0tlrqV0SwFTuMi1ZhtTHK-IXYHFBME';
 const SHEET_NAME = 'Ön Kayıtlar';
-const HEADERS = ['Tarih', 'E-posta', 'İsim', 'Ülke', 'Kullanım', 'Fiyat', 'Dil', 'Onay', 'Sayfa'];
+const HEADERS = ['Tarih', 'E-posta', 'İsim', 'Ülke', 'Kullanım', 'Fiyat', 'Dil', 'Onay', 'Sayfa', 'Telefon', 'Fikir'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -33,10 +33,9 @@ function doPost(e) {
 
     const ss = SpreadsheetApp.openById(SHEET_ID);
     const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-    if (sh.getLastRow() === 0) {
-      sh.appendRow(HEADERS);
-      sh.setFrozenRows(1);
-    }
+    /* Keep the header row in step with HEADERS (new columns are added at the end) */
+    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+    if (sh.getFrozenRows() !== 1) sh.setFrozenRows(1);
 
     const last = sh.getLastRow();
     if (last > 1) {
@@ -45,7 +44,8 @@ function doPost(e) {
     }
 
     sh.appendRow([new Date(), email, clean(p.name), clean(p.country), clean(p.use),
-                  clean(p.price), clean(p.lang), 'evet', clean(p.page)]);
+                  clean(p.price), clean(p.lang), 'evet', clean(p.page),
+                  clean(p.phone, 30), clean(p.idea, 1000)]);
     return json({ ok: true });
   } finally {
     lock.releaseLock();
@@ -57,8 +57,8 @@ function doGet() {
 }
 
 /* Keeps cells short and stops spreadsheet formulas from being injected */
-function clean(v) {
-  const s = String(v || '').trim().slice(0, 200);
+function clean(v, max) {
+  const s = String(v || '').trim().slice(0, max || 200);
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
