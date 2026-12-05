@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════
    Schematrix i18n — EN / TR
    - Manual switch (EN/TR buttons in nav) saved to localStorage
-   - First visit: falls back to the browser language
+   - First visit: Turkish if the device is in Turkey's time zone, English otherwise
    ═══════════════════════════════════════════ */
 (function () {
   const STORAGE_KEY = 'schematrix-lang';
@@ -750,11 +750,25 @@
     }
   };
 
+  /* Turkey has a single time zone, so the device's zone tells us the country
+     without calling any external service. */
+  const TR_ZONES = ['Europe/Istanbul', 'Asia/Istanbul', 'Turkey'];
+
+  function inTurkey() {
+    try {
+      return TR_ZONES.indexOf(Intl.DateTimeFormat().resolvedOptions().timeZone) !== -1;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /* 1. A language the visitor picked with the EN/TR buttons wins.
+     2. Otherwise Turkish in Turkey, English everywhere else. */
   function detectLang() {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (_) {}
     if (saved === 'en' || saved === 'tr') return saved;
-    const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
-    return browserLang.toLowerCase().startsWith('tr') ? 'tr' : 'en';
+    return inTurkey() ? 'tr' : 'en';
   }
 
   function apply(lang) {
@@ -810,7 +824,7 @@
       return dict[key] != null ? dict[key] : key;
     },
     set(lang) {
-      localStorage.setItem(STORAGE_KEY, lang);
+      try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
       apply(lang);
     }
   };
