@@ -2,8 +2,8 @@
  * HAS Disk pre-registration backend (Google Apps Script)
  *
  * Kurulum
- * 1. Google Drive'da yeni bir Google E-Tablo aç (ör. "HAS Disk Ön Kayıt").
- * 2. Uzantılar > Apps Script menüsünü aç, içindeki kodu sil, bu dosyanın tamamını yapıştır, kaydet.
+ * 1. Google Drive'da yeni bir Google E-Tablo aç ve adresindeki ID'yi aşağıdaki SHEET_ID'ye yaz.
+ * 2. script.google.com'da yeni bir proje aç, bu dosyanın tamamını yapıştır, kaydet.
  * 3. Dağıt > Yeni dağıtım > tür olarak "Web uygulaması" seç.
  *      Şu kullanıcı olarak yürüt  = Ben
  *      Erişimi olanlar           = Herkes
@@ -14,6 +14,7 @@
  * Kodu değiştirirsen Dağıt > Dağıtımları yönet > Düzenle > Yeni sürüm ile güncelle (URL aynı kalır).
  */
 
+const SHEET_ID = '1vofRIofx4_XrR0tlrqV0SwFTuMi1ZhtTHK-IXYHFBME';
 const SHEET_NAME = 'Ön Kayıtlar';
 const HEADERS = ['Tarih', 'E-posta', 'İsim', 'Ülke', 'Kullanım', 'Fiyat', 'Dil', 'Onay', 'Sayfa'];
 
@@ -30,7 +31,7 @@ function doPost(e) {
     }
     if (p.consent !== 'yes') return json({ ok: false, error: 'consent' });
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(SHEET_ID);
     const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sh.getLastRow() === 0) {
       sh.appendRow(HEADERS);

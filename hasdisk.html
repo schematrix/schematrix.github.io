@@ -9,7 +9,7 @@
   <meta property="og:title" content="HAS Disk | Schematrix" />
   <meta property="og:description" content="An offline survival, communication and navigation device. Now in development." />
   <meta property="og:image" content="https://schematrix.com.tr/images/hasdisk/hasdisk_logo.png" />
-  <link rel="stylesheet" href="./style.css?v=20261205-5" />
+  <link rel="stylesheet" href="./style.css?v=20261205-6" />
 </head>
 <body>
 
@@ -44,6 +44,11 @@
       <div class="section-label fade-up" data-i18n="hd_label">In Development</div>
       <h2 class="section-title fade-up" data-i18n="hd_heading">HAS Disk</h2>
       <p class="section-subtitle fade-up" data-i18n="hd_sub">An offline survival, communication and navigation device. We are still building it. Pre-register and be the first to hear when it is ready.</p>
+      <ul class="hd-free">
+        <li data-i18n="hd_free_1">Free</li>
+        <li data-i18n="hd_free_2">No payment details</li>
+        <li data-i18n="hd_free_3">No obligation to buy</li>
+      </ul>
 
       <div class="project-detail-grid">
         <div class="project-gallery project-gallery-single hd-gallery reveal">
@@ -56,7 +61,7 @@
           <p data-i18n="hd_sum_p2">The product is still in development. Specs, price and launch date are not final yet. Pre-registering is free and does not commit you to buy. It simply tells us how many people want one.</p>
           <div class="project-status hd-status" data-i18n="hd_status">In Development</div>
           <div class="project-links">
-            <a href="#preorder" class="btn btn-accent" style="width:100%;" data-i18n="hd_btn_preorder">Pre-register</a>
+            <a href="#preorder" class="btn btn-accent" style="width:100%;" data-i18n="hd_btn_preorder">Pre-register for Free</a>
             <a href="./prepper-disk.html" class="btn btn-primary" style="width:100%;" data-i18n="hd_btn_pd">See HAS_PrepperDisk</a>
             <a href="./projects.html" class="btn btn-secondary" style="width:100%;" data-i18n="btn_back_projects">Back to Projects</a>
           </div>
@@ -206,11 +211,17 @@
   <section class="page" id="preorder">
     <div class="container project-detail">
       <div class="section-label reveal" data-i18n="hd_form_label">Pre-register</div>
-      <h3 class="section-title reveal" style="font-size:clamp(24px,3vw,34px);" data-i18n="hd_form_heading">Get on the List</h3>
-      <p class="section-subtitle reveal" data-i18n="hd_form_sub">Leave your email and we will write to you when HAS Disk is ready. A few optional questions help us plan the first batch.</p>
+      <h3 class="section-title reveal" style="font-size:clamp(24px,3vw,34px);" data-i18n="hd_form_heading">Free Pre-registration</h3>
+      <p class="section-subtitle reveal" data-i18n="hd_form_sub">Leave your email and be the first to know when HAS Disk is ready.</p>
 
       <div class="hd-form-wrap reveal">
         <form id="hdForm" class="hd-form" novalidate>
+          <ul class="hd-free">
+            <li data-i18n="hd_free_1">Free</li>
+            <li data-i18n="hd_free_2">No payment details</li>
+            <li data-i18n="hd_free_3">No obligation to buy</li>
+          </ul>
+
           <div class="hd-field">
             <label for="hdEmail"><span data-i18n="hd_f_email">Email</span> <span class="hd-req">*</span></label>
             <input id="hdEmail" name="email" type="email" required autocomplete="email" maxlength="200" placeholder="you@example.com" data-i18n-placeholder="hd_f_email_ph" />
@@ -235,6 +246,8 @@
                 <option value="emergency" data-i18n="hd_use_emergency">Emergency and disaster kit</option>
                 <option value="offgrid" data-i18n="hd_use_offgrid">Cabin, camping or off-grid</option>
                 <option value="community" data-i18n="hd_use_community">School, library or community</option>
+                <option value="devboard" data-i18n="hd_use_devboard">As a development board</option>
+                <option value="hacking" data-i18n="hd_use_hacking">Hacking and security tinkering</option>
                 <option value="hobby" data-i18n="hd_use_hobby">Tech curiosity</option>
                 <option value="gift" data-i18n="hd_use_gift">As a gift</option>
                 <option value="other" data-i18n="hd_use_other">Other</option>
@@ -248,6 +261,7 @@
                 <option value="12-15k" data-i18n="hd_price_2">₺12,000 to ₺15,000</option>
                 <option value="15-18k" data-i18n="hd_price_3">₺15,000 to ₺18,000</option>
                 <option value="18-20k" data-i18n="hd_price_4">₺18,000 to ₺20,000</option>
+                <option value="any" data-i18n="hd_price_any">Whatever it costs, take my money</option>
                 <option value="unsure" data-i18n="hd_price_unsure">Not sure yet</option>
               </select>
             </div>
@@ -264,9 +278,9 @@
             <span data-i18n="hd_f_consent">I agree that Schematrix may store my email and answers to contact me about HAS Disk. I can ask for them to be deleted at any time.</span>
           </label>
 
-          <button type="submit" class="btn btn-accent hd-submit" data-i18n="hd_f_submit">Join the List</button>
+          <button type="submit" class="btn btn-accent hd-submit" data-i18n="hd_f_submit">Join for Free</button>
           <p class="hd-msg" id="hdMsg" role="status" aria-live="polite"></p>
-          <p class="hd-note" data-i18n="hd_f_note">No spam. We will never share your email.</p>
+          <p class="hd-note" data-i18n="hd_f_note">100% free. No payment, no obligation to buy, no spam.</p>
         </form>
 
       </div>
@@ -286,7 +300,7 @@
     </div>
   </footer>
 
-  <script src="./i18n.js?v=20261205-7"></script>
+  <script src="./i18n.js?v=20261205-8"></script>
   <script src="./script.js?v=20261028-1"></script>
   <script src="./hasdisk.js?v=20261205-1"></script>
 </body>
