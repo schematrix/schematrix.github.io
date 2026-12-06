@@ -1,5 +1,6 @@
 /**
- * HAS Disk pre-registration backend (Google Apps Script)
+ * Schematrix pre-registration backend (Google Apps Script)
+ * HAS Disk ve Meschy Off-Grid formları aynı web uygulamasına gönderir.
  *
  * Kurulum
  * 1. Google Drive'da yeni bir Google E-Tablo aç ve adresindeki ID'yi aşağıdaki SHEET_ID'ye yaz.
@@ -8,14 +9,17 @@
  *      Şu kullanıcı olarak yürüt  = Ben
  *      Erişimi olanlar           = Herkes
  *    Dağıt'a bas, izinleri onayla.
- * 4. Verilen ".../exec" ile biten URL'yi kopyala ve hasdisk.js içindeki ENDPOINT değerine yapıştır.
+ * 4. Verilen ".../exec" ile biten URL'yi kopyala, hasdisk.js ve meschy-offgrid.js içindeki ENDPOINT değerine yapıştır.
  *
- * Kayıtlar "Ön Kayıtlar" sayfasına düşer. Aynı e-posta ikinci kez eklenmez.
+ * HAS Disk kayıtları "Ön Kayıtlar" sayfasına, Meschy Off-Grid kayıtları "Meschy Ön Kayıtlar" sayfasına düşer.
+ * Hangi sayfaya yazılacağını formdan gelen "product" alanı belirler (boşsa HAS Disk).
+ * Aynı e-posta aynı ürüne ikinci kez eklenmez, ama iki ürüne de ayrı ayrı kayıt olabilir.
+ * Editörde bir kez "setup" fonksiyonunu çalıştırırsan iki sayfa da başlıklarıyla hazırlanır.
  * Kodu değiştirirsen Dağıt > Dağıtımları yönet > Düzenle > Yeni sürüm ile güncelle (URL aynı kalır).
  */
 
 const SHEET_ID = '1vofRIofx4_XrR0tlrqV0SwFTuMi1ZhtTHK-IXYHFBME';
-const SHEET_NAME = 'Ön Kayıtlar';
+const SHEETS = { hasdisk: 'Ön Kayıtlar', meschy: 'Meschy Ön Kayıtlar' };
 const HEADERS = ['Tarih', 'E-posta', 'İsim', 'Ülke', 'Kullanım', 'Fiyat', 'Dil', 'Onay', 'Sayfa', 'Telefon', 'Fikir'];
 
 function doPost(e) {
@@ -31,11 +35,8 @@ function doPost(e) {
     }
     if (p.consent !== 'yes') return json({ ok: false, error: 'consent' });
 
-    const ss = SpreadsheetApp.openById(SHEET_ID);
-    const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-    /* Keep the header row in step with HEADERS (new columns are added at the end) */
-    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
-    if (sh.getFrozenRows() !== 1) sh.setFrozenRows(1);
+    const product = SHEETS.hasOwnProperty(p.product) ? p.product : 'hasdisk';
+    const sh = prepare(SpreadsheetApp.openById(SHEET_ID), SHEETS[product]);
 
     const last = sh.getLastRow();
     if (last > 1) {
@@ -53,7 +54,21 @@ function doPost(e) {
 }
 
 function doGet() {
-  return json({ ok: true, service: 'hasdisk-preorder' });
+  return json({ ok: true, service: 'schematrix-preorder' });
+}
+
+/* Run once from the editor to create both tabs with their header rows */
+function setup() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  Object.keys(SHEETS).forEach(function (k) { prepare(ss, SHEETS[k]); });
+}
+
+/* Returns the tab, creating it if needed, with the header row in step with HEADERS */
+function prepare(ss, name) {
+  const sh = ss.getSheetByName(name) || ss.insertSheet(name, ss.getSheets().length);
+  sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
+  if (sh.getFrozenRows() !== 1) sh.setFrozenRows(1);
+  return sh;
 }
 
 /* Keeps cells short and stops spreadsheet formulas from being injected */
