@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="mo_title">Schematrix | Meschy Off-Grid</title>
+  <meta name="description" content="Meschy Off-Grid is a pocket LoRa mesh messenger that works with no cell network and no internet. Meshtastic-compatible. Now in development." data-i18n-content="mo_meta" />
+  <meta name="theme-color" content="#F2F0EB" />
+  <meta property="og:title" content="Meschy Off-Grid | Schematrix" />
+  <meta property="og:description" content="A pocket mesh messenger for when there is no signal. Now in development." />
+  <meta property="og:image" content="https://schematrix.com.tr/images/meschy-offgrid/meschy_offgrid_logo.png" />
+  <link rel="stylesheet" href="./style.css?v=20261206-1" />
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="nav-top">
+        <a href="./index.html" class="logo">Schematrix</a>
+        <nav>
+          <a href="./index.html" data-i18n="nav_home">Home</a>
+          <a href="./projects.html" class="active" data-i18n="nav_projects">Projects</a>
+          <a href="./whoami.html" data-i18n="nav_whoami">Who am I</a>
+          <div class="nav-separator"></div>
+          <a href="https://instagram.com/schematrix.io" target="_blank" class="social-link">Instagram</a>
+          <a href="https://www.youtube.com/@schematrix" target="_blank" class="social-link">YouTube</a>
+          <div class="nav-separator"></div>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-set-lang="en" aria-label="English">EN</button>
+            <button type="button" data-set-lang="tr" aria-label="Türkçe">TR</button>
+          </div>
+        </nav>
+        <button id="mobileToggle" class="mobile-toggle" type="button" aria-label="Menu" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="color-strip"></div>
+
+  <!-- PROJECT DETAIL -->
+  <section class="page">
+    <div class="container project-detail">
+
+      <div class="section-label fade-up" data-i18n="mo_label">In Development</div>
+      <h2 class="section-title fade-up" data-i18n="mo_heading">Meschy Off-Grid</h2>
+      <p class="section-subtitle fade-up" data-i18n="mo_sub">A pocket mesh messenger for when there is no signal. We are still building it. Pre-register and be the first to hear when it is ready.</p>
+      <ul class="hd-free">
+        <li data-i18n="hd_free_1">Free</li>
+        <li data-i18n="hd_free_2">No payment details</li>
+        <li data-i18n="hd_free_3">No obligation to buy</li>
+      </ul>
+
+      <div class="project-detail-grid">
+        <div class="project-gallery project-gallery-single hd-gallery reveal">
+          <img src="./images/meschy-offgrid/meschy_offgrid_logo.png" alt="Meschy Off-Grid logo" data-i18n-alt="mo_img_alt" />
+        </div>
+
+        <aside class="project-summary reveal">
+          <h3 data-i18n="hd_sum_title">Pre-registration Is Open</h3>
+          <p data-i18n="mo_sum_p1">Meschy Off-Grid sends text messages and location over LoRa radio, from device to device, with no cell tower and no internet. It pairs with your phone over Bluetooth and is compatible with the Meshtastic network.</p>
+          <p data-i18n="mo_sum_p2">The first prototype boards are in production. Specs, price and launch date are not final yet. Pre-registering is free and does not commit you to buy. It simply tells us how many people want one.</p>
+          <div class="project-status hd-status" data-i18n="hd_status">In Development</div>
+          <div class="project-links">
+            <a href="#preorder" class="btn btn-accent" style="width:100%;" data-i18n="hd_btn_preorder">Pre-register for Free</a>
+            <a href="./meschy.html" class="btn btn-primary" style="width:100%;" data-i18n="mo_btn_old">See the Open-Source Meschy</a>
+            <a href="./projects.html" class="btn btn-secondary" style="width:100%;" data-i18n="btn_back_projects">Back to Projects</a>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BANNER -->
+  <section class="banner-navy">
+    <div class="container">
+      <h2 class="reveal" data-i18n="mo_banner_h">No Signal? Still in Touch.</h2>
+      <p class="reveal" data-i18n="mo_banner_p">Hiking, camping, a festival or a disaster zone. Every Meschy relays messages for the others, so the network grows with each device.</p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="page">
+    <div class="container project-detail">
+      <div class="section-label reveal" data-i18n="hd_ft_label">Features</div>
+      <h3 class="section-title reveal" style="font-size:clamp(24px,3vw,34px);" data-i18n="mo_ft_heading">What's on the Board</h3>
+      <p class="section-subtitle reveal" data-i18n="mo_ft_sub">Based on the first prototype. Details may change before launch.</p>
+
+      <div class="usecase-grid stagger">
+        <div class="usecase-item reveal">
+          <span class="uc-icon">01</span>
+          <h4 data-i18n="mo_ft1_h">Mesh Messaging</h4>
+          <p data-i18n="mo_ft1_p">Text and location over LoRa, Meshtastic-compatible.</p>
+        </div>
+        <div class="usecase-item reveal">
+          <span class="uc-icon">02</span>
+          <h4 data-i18n="mo_ft2_h">Phone Pairing</h4>
+          <p data-i18n="mo_ft2_p">Bluetooth and Wi-Fi on an ESP32-S3.</p>
+        </div>
+        <div class="usecase-item reveal">
+          <span class="uc-icon">03</span>
+          <h4 data-i18n="mo_ft3_h">Battery Powered</h4>
+          <p data-i18n="mo_ft3_p">USB-C charging with a protected LiPo cell.</p>
+        </div>
+        <div class="usecase-item reveal">
+          <span class="uc-icon">04</span>
+          <h4 data-i18n="mo_ft4_h">Expandable</h4>
+          <p data-i18n="mo_ft4_p">Headers for a screen, GPS and sensors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="page">
+    <div class="container project-detail">
+      <div class="section-label reveal" data-i18n="hd_rm_label">Roadmap</div>
+      <h3 class="section-title reveal" style="font-size:clamp(24px,3vw,34px);" data-i18n="mo_rm_heading">Where Meschy Off-Grid Is Heading</h3>
+      <p class="section-subtitle reveal" data-i18n="mo_rm_sub">Step by step, from the first board to a finished device.</p>
+
+      <ol class="hd-timeline">
+        <li class="hd-phase is-done reveal">
+          <div class="hd-phase-head">
+            <span class="hd-step-no">01</span>
+            <h4 data-i18n="mo_rs1_h">Design</h4>
+            <span class="hd-phase-tag" data-i18n="hd_rm_done">Done</span>
+          </div>
+          <ul class="hd-chips">
+            <li data-i18n="mo_rs1_c1">Schematic</li>
+            <li data-i18n="mo_rs1_c2">PCB layout</li>
+          </ul>
+        </li>
+
+        <li class="hd-phase is-now reveal">
+          <div class="hd-phase-head">
+            <span class="hd-step-no">02</span>
+            <h4 data-i18n="mo_rs2_h">First Prototypes</h4>
+            <span class="hd-phase-tag" data-i18n="hd_rm_now">Now</span>
+          </div>
+          <ul class="hd-chips">
+            <li data-i18n="mo_rs2_c1">Boards in production</li>
+          </ul>
+        </li>
+
+        <li class="hd-phase is-next reveal">
+          <div class="hd-phase-head">
+            <span class="hd-step-no">03</span>
+            <h4 data-i18n="mo_rs3_h">Testing</h4>
+            <span class="hd-phase-tag" data-i18n="hd_rm_next">Next</span>
+          </div>
+          <ul class="hd-chips">
+            <li data-i18n="mo_rs3_c1">Range</li>
+            <li data-i18n="mo_rs3_c2">Battery life</li>
+            <li data-i18n="mo_rs3_c3">Firmware</li>
+          </ul>
+        </li>
+
+        <li class="hd-phase is-later reveal">
+          <div class="hd-phase-head">
+            <span class="hd-step-no">04</span>
+            <h4 data-i18n="mo_rs4_h">Case and Kit</h4>
+            <span class="hd-phase-tag" data-i18n="hd_rm_later">Later</span>
+          </div>
+          <ul class="hd-chips">
+            <li data-i18n="mo_rs4_c1">Enclosure</li>
+            <li data-i18n="mo_rs4_c2">Screen and GPS options</li>
+          </ul>
+        </li>
+
+        <li class="hd-phase is-later reveal">
+          <div class="hd-phase-head">
+            <span class="hd-step-no">05</span>
+            <h4 data-i18n="mo_rs5_h">Sales</h4>
+            <span class="hd-phase-tag" data-i18n="hd_rm_later">Later</span>
+          </div>
+          <ul class="hd-chips">
+            <li data-i18n="mo_rs5_c1">Small first batch</li>
+          </ul>
+        </li>
+      </ol>
+      <p class="hd-rm-note reveal" data-i18n="hd_rm_note">Order and timing may change.</p>
+    </div>
+  </section>
+
+  <!-- PRE-REGISTRATION -->
+  <section class="page" id="preorder">
+    <div class="container project-detail">
+      <div class="section-label reveal" data-i18n="hd_form_label">Pre-register</div>
+      <h3 class="section-title reveal" style="font-size:clamp(24px,3vw,34px);" data-i18n="hd_form_heading">Free Pre-registration</h3>
+      <p class="section-subtitle reveal" data-i18n="mo_form_sub">Leave your email and be the first to know when Meschy Off-Grid is ready.</p>
+
+      <div class="hd-form-wrap reveal">
+        <form id="hdForm" class="hd-form" novalidate>
+          <ul class="hd-free">
+            <li data-i18n="hd_free_1">Free</li>
+            <li data-i18n="hd_free_2">No payment details</li>
+            <li data-i18n="hd_free_3">No obligation to buy</li>
+          </ul>
+
+          <div class="hd-field">
+            <label for="hdEmail"><span data-i18n="hd_f_email">Email</span> <span class="hd-req">*</span></label>
+            <input id="hdEmail" name="email" type="email" required autocomplete="email" maxlength="200" placeholder="you@example.com" data-i18n-placeholder="hd_f_email_ph" />
+          </div>
+
+          <div class="hd-row">
+            <div class="hd-field">
+              <label for="hdName" data-i18n="hd_f_name">Name (optional)</label>
+              <input id="hdName" name="name" type="text" autocomplete="name" maxlength="100" />
+            </div>
+            <div class="hd-field">
+              <label for="hdCountry" data-i18n="hd_f_country">Country</label>
+              <input id="hdCountry" name="country" type="text" autocomplete="country-name" maxlength="80" />
+            </div>
+          </div>
+
+          <div class="hd-field">
+            <label for="hdPhone" data-i18n="hd_f_phone">Phone (optional)</label>
+            <input id="hdPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+90 5xx xxx xx xx" data-i18n-placeholder="hd_f_phone_ph" />
+          </div>
+
+          <div class="hd-row">
+            <div class="hd-field">
+              <label for="hdUse" data-i18n="hd_f_use">What would you use it for?</label>
+              <select id="hdUse" name="use">
+                <option value="" data-i18n="hd_opt_choose">Choose one</option>
+                <option value="emergency" data-i18n="hd_use_emergency">Emergency and disaster kit</option>
+                <option value="offgrid" data-i18n="hd_use_offgrid">Cabin, camping or off-grid</option>
+                <option value="community" data-i18n="hd_use_community">School, library or community</option>
+                <option value="devboard" data-i18n="hd_use_devboard">As a development board</option>
+                <option value="hacking" data-i18n="hd_use_hacking">Hacking and security tinkering</option>
+                <option value="hobby" data-i18n="hd_use_hobby">Tech curiosity</option>
+                <option value="gift" data-i18n="hd_use_gift">As a gift</option>
+                <option value="other" data-i18n="hd_use_other">Other</option>
+              </select>
+            </div>
+            <div class="hd-field">
+              <label for="hdPrice" data-i18n="hd_f_price">What price would feel fair?</label>
+              <select id="hdPrice" name="price">
+                <option value="" data-i18n="hd_opt_choose">Choose one</option>
+                <option value="1.5-2k" data-i18n="mo_price_1">₺1,500 to ₺2,000</option>
+                <option value="2-2.5k" data-i18n="mo_price_2">₺2,000 to ₺2,500</option>
+                <option value="2.5-3k" data-i18n="mo_price_3">₺2,500 to ₺3,000</option>
+                <option value="3-4k" data-i18n="mo_price_4">₺3,000 to ₺4,000</option>
+                <option value="any" data-i18n="hd_price_any">Whatever it costs, take my money</option>
+                <option value="unsure" data-i18n="hd_price_unsure">Not sure yet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="hd-field">
+            <label for="hdIdea" data-i18n="hd_f_idea">Your ideas (optional)</label>
+            <textarea id="hdIdea" name="idea" rows="4" maxlength="1000" placeholder="What should Meschy Off-Grid do? Screen, GPS, a case? Anything goes." data-i18n-placeholder="mo_f_idea_ph"></textarea>
+          </div>
+
+          <!-- honeypot, hidden from people -->
+          <div class="hd-hp" aria-hidden="true">
+            <label for="hdWebsite">Website</label>
+            <input id="hdWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <label class="hd-consent">
+            <input id="hdConsent" name="consent" type="checkbox" value="yes" required />
+            <span data-i18n="mo_f_consent">I agree that Schematrix may store my contact details and answers to contact me about Meschy Off-Grid. I can ask for them to be deleted at any time.</span>
+          </label>
+
+          <button type="submit" class="btn btn-accent hd-submit" data-i18n="hd_f_submit">Join for Free</button>
+          <p class="hd-msg" id="hdMsg" role="status" aria-live="polite"></p>
+          <p class="hd-note" data-i18n="hd_f_note">100% free. No payment, no obligation to buy, no spam.</p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <p data-i18n="footer_copy">© 2026 Schematrix — Independent Technology Studio</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/schematrix.io" target="_blank">Instagram</a>
+          <span>·</span>
+          <a href="mailto:theindustriesofengineering@gmail.com">theindustriesofengineering@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./i18n.js?v=20261206-1"></script>
+  <script src="./script.js?v=20261028-1"></script>
+  <script src="./meschy-offgrid.js?v=20261206-1"></script>
+</body>
+</html>
