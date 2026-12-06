@@ -67,6 +67,7 @@
     payload.append('consent', 'yes');
     payload.append('lang', lang());
     payload.append('page', location.pathname);
+    payload.append('product', 'hasdisk');
 
     if (!ENDPOINT) {
       const body = [...payload.entries()].map(([k, v]) => k + ': ' + v).join('\n');
