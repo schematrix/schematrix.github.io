@@ -163,6 +163,7 @@
       mo_price_2: "₺2,000 to ₺2,500",
       mo_price_3: "₺2,500 to ₺3,000",
       mo_price_4: "₺3,000 to ₺4,000",
+      mo_price_5: "₺4,000 to ₺6,000",
       mo_title: "Schematrix | Meschy Off-Grid",
       mo_meta: "Meschy Off-Grid is a pocket LoRa mesh messenger that works with no cell network and no internet. Meshtastic-compatible. Now in development.",
       mo_img_alt: "Meschy Off-Grid logo",
@@ -596,6 +597,7 @@
       mo_price_2: "2.000 - 2.500 ₺",
       mo_price_3: "2.500 - 3.000 ₺",
       mo_price_4: "3.000 - 4.000 ₺",
+      mo_price_5: "4.000 - 6.000 ₺",
       /* HAS_PrepperDisk */
       card_pd_title: "HAS_PrepperDisk",
       card_pd_desc_home: "Raspberry Pi 5 üzerinde çevrimdışı bilgi arşivi: kendi Wi-Fi ağından Wikipedia, haritalar ve hayatta kalma rehberleri.",
