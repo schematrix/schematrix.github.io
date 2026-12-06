@@ -10,12 +10,15 @@
  *    Dağıt'a bas, izinleri onayla.
  * 4. Verilen ".../exec" ile biten URL'yi kopyala ve hasdisk.js içindeki ENDPOINT değerine yapıştır.
  *
- * Kayıtlar "Ön Kayıtlar" sayfasına düşer. Aynı e-posta ikinci kez eklenmez.
+ * HAS Disk kayıtları "Ön Kayıtlar", Meschy Off-Grid kayıtları "Meschy Ön Kayıtlar" sekmesine düşer.
+ * Aynı e-posta aynı sekmeye ikinci kez eklenmez.
  * Kodu değiştirirsen Dağıt > Dağıtımları yönet > Düzenle > Yeni sürüm ile güncelle (URL aynı kalır).
  */
 
 const SHEET_ID = '1vofRIofx4_XrR0tlrqV0SwFTuMi1ZhtTHK-IXYHFBME';
 const SHEET_NAME = 'Ön Kayıtlar';
+/* Ürüne göre sekme. Bilinmeyen ya da boş ürün HAS Disk sekmesine düşer */
+const PRODUCT_SHEETS = { meschy: 'Meschy Ön Kayıtlar' };
 const HEADERS = ['Tarih', 'E-posta', 'İsim', 'Ülke', 'Kullanım', 'Fiyat', 'Dil', 'Onay', 'Sayfa', 'Telefon', 'Fikir'];
 
 function doPost(e) {
@@ -32,7 +35,8 @@ function doPost(e) {
     if (p.consent !== 'yes') return json({ ok: false, error: 'consent' });
 
     const ss = SpreadsheetApp.openById(SHEET_ID);
-    const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    const sheetName = PRODUCT_SHEETS[String(p.product || '')] || SHEET_NAME;
+    const sh = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
     /* Keep the header row in step with HEADERS (new columns are added at the end) */
     sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
     if (sh.getFrozenRows() !== 1) sh.setFrozenRows(1);
