@@ -1,0 +1,171 @@
+/* ═══════════════════════════════════════════
+   SCHEMATRIX — Holiday theme
+   Active only while <html> has the "xmas" class (set by xmas.js,
+   from December 1 to January 6). Everything here is scoped to it.
+   ═══════════════════════════════════════════ */
+
+html.xmas {
+  --pine: #0E7A4B;
+  --pine-deep: #0A5C39;
+  --berry: #E5282A;
+  --gold: #FFD84D;
+  --snow: #FFFFFF;
+  --lime: #B8F23C;
+  --tomato: #E5282A;
+  --accent-dark: #C41E20;
+}
+
+/* ── candy cane strips ─────────────────── */
+html.xmas .color-strip,
+html.xmas .banner-navy::before,
+html.xmas footer::before {
+  background: repeating-linear-gradient(-45deg,
+    var(--berry) 0 12px, var(--snow) 12px 24px,
+    var(--pine) 24px 36px, var(--snow) 36px 48px);
+  background-size: 68px 100%;
+}
+html.xmas .color-strip { animation: xmasCane 3s linear infinite; }
+@keyframes xmasCane { to { background-position: 68px 0; } }
+
+/* ── string of lights under the navbar ─── */
+html.xmas header::after {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 100%;
+  height: 18px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12px 11px, var(--berry) 0 4px, var(--navy) 4.5px 6px, transparent 6.5px),
+    radial-gradient(circle at 44px 13px, var(--gold) 0 4px, var(--navy) 4.5px 6px, transparent 6.5px),
+    radial-gradient(circle at 76px 11px, var(--pine) 0 4px, var(--navy) 4.5px 6px, transparent 6.5px),
+    radial-gradient(circle at 108px 13px, var(--sky) 0 4px, var(--navy) 4.5px 6px, transparent 6.5px),
+    radial-gradient(circle at 140px 11px, var(--pink) 0 4px, var(--navy) 4.5px 6px, transparent 6.5px),
+    linear-gradient(var(--navy) 0 0) 0 2px / 100% 2px no-repeat;
+  background-size: 160px 18px, 160px 18px, 160px 18px, 160px 18px, 160px 18px, 100% 2px;
+  background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;
+  animation: xmasBlink 1.6s steps(1) infinite;
+}
+@keyframes xmasBlink {
+  0%   { filter: brightness(1.15) saturate(1.2); }
+  50%  { filter: brightness(.7) saturate(.8); }
+}
+
+/* ── santa hat on the logo chip ────────── */
+html.xmas .logo { position: relative; }
+html.xmas .logo::after {
+  content: '';
+  position: absolute;
+  left: 3px; top: -9px;
+  width: 3px; height: 3px;
+  background: transparent;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  box-shadow:
+    /* pompom */
+    15px 0 0 var(--snow), 18px 0 0 var(--snow), 15px 3px 0 var(--snow), 18px 3px 0 var(--snow),
+    /* hat body */
+    9px 3px 0 var(--berry), 12px 3px 0 var(--berry),
+    6px 6px 0 var(--berry), 9px 6px 0 var(--berry), 12px 6px 0 var(--berry), 15px 6px 0 var(--berry),
+    3px 9px 0 var(--berry), 6px 9px 0 var(--berry), 9px 9px 0 var(--berry), 12px 9px 0 var(--berry), 15px 9px 0 var(--berry),
+    /* fur brim */
+    0 12px 0 var(--snow), 3px 12px 0 var(--snow), 6px 12px 0 var(--snow), 9px 12px 0 var(--snow),
+    12px 12px 0 var(--snow), 15px 12px 0 var(--snow), 18px 12px 0 var(--snow);
+  filter: drop-shadow(1px 1px 0 var(--navy)) drop-shadow(-1px 0 0 var(--navy)) drop-shadow(0 -1px 0 var(--navy));
+}
+
+/* ── festive accents ───────────────────── */
+html.xmas nav a.active { background: var(--berry); color: #fff; }
+html.xmas .section-label { background: var(--pine); color: #fff; }
+html.xmas .section-label::before { background: var(--gold); }
+
+html.xmas .hero { background-color: #16224F; }
+html.xmas .hero-gradient {
+  background: var(--berry);
+  color: #fff; -webkit-text-fill-color: #fff;
+  box-shadow: 6px 6px 0 var(--pine);
+}
+html.xmas .hero h1::after { background: var(--gold); }
+
+html.xmas .ticker { background: var(--berry); color: #fff; }
+html.xmas .ticker-track span:nth-child(even) { color: var(--gold); }
+
+html.xmas .banner-navy h2 { color: var(--gold); }
+
+html.xmas .btn-primary { background: var(--pine); color: #fff; }
+html.xmas .btn-primary:hover { background: var(--pine-deep); }
+
+html.xmas .link-card { --win: var(--berry); }
+html.xmas .link-card:nth-child(even) { --win: var(--pine); }
+html.xmas .link-card:nth-child(3n) { --win: var(--gold); }
+html.xmas .project-summary::before,
+html.xmas .hd-form::before {
+  background:
+    radial-gradient(circle at 18px 50%, var(--white) 0 4.5px, var(--navy) 5px 6.5px, transparent 7px),
+    radial-gradient(circle at 38px 50%, var(--white) 0 4.5px, var(--navy) 5px 6.5px, transparent 7px),
+    radial-gradient(circle at 58px 50%, var(--white) 0 4.5px, var(--navy) 5px 6.5px, transparent 7px),
+    repeating-linear-gradient(-45deg, var(--berry) 0 8px, var(--snow) 8px 16px);
+}
+
+/* snow caps on cards and panels */
+html.xmas .project-card,
+html.xmas .project-summary,
+html.xmas .hd-form { overflow: visible; }
+html.xmas .project-card::before { border-radius: 11px 11px 0 0; }
+html.xmas .project-card .project-content { border-radius: 0 0 12px 12px; }
+html.xmas .project-summary::before,
+html.xmas .hd-form::before { border-radius: 11px 11px 0 0; }
+html.xmas .project-card::after,
+html.xmas .project-summary::after,
+html.xmas .hd-form::after {
+  content: '';
+  position: absolute; left: 10px; right: 10px; top: -9px;
+  height: 14px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 10px 12px, var(--snow) 0 9px, transparent 9.5px) 0 0 / 22px 14px repeat-x,
+    radial-gradient(circle at 14px 14px, var(--snow) 0 11px, transparent 11.5px) 9px 0 / 31px 14px repeat-x;
+  filter: drop-shadow(0 -2px 0 var(--navy)) drop-shadow(2px 0 0 var(--navy)) drop-shadow(-2px 0 0 var(--navy));
+  z-index: 3;
+}
+
+/* ── snow canvas, tree, greeting ───────── */
+.xmas-snow {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 95;
+}
+
+.xmas-tree {
+  position: absolute;
+  right: 9%; bottom: 0;
+  width: 132px; height: 156px;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 1;
+}
+.xmas-tree .xt-light { animation: xmasBlink 1.2s steps(1) infinite; }
+.xmas-tree .xt-light:nth-of-type(odd) { animation-delay: .6s; }
+.xmas-tree .xt-star { animation: xmasStar 1.4s steps(2) infinite; transform-origin: 50% 8%; }
+@keyframes xmasStar { 50% { opacity: .55; } }
+
+.xmas-toggle {
+  font-family: var(--pixel);
+  font-size: 12px; text-transform: uppercase;
+  color: var(--text-on-navy);
+  background: transparent;
+  border: 2px solid rgba(255,255,255,.35);
+  border-radius: 6px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.xmas-toggle:hover { border-color: var(--gold); color: var(--gold); }
+
+@media (max-width: 768px) {
+  .xmas-tree { width: 84px; height: 100px; right: 5%; opacity: .95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.xmas .color-strip, html.xmas header::after,
+  .xmas-tree .xt-light, .xmas-tree .xt-star { animation: none !important; }
+  .xmas-snow { display: none; }
+}
