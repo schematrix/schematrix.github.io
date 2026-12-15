@@ -88,26 +88,58 @@
     if (!document.hidden) raf = requestAnimationFrame(tick);
   });
 
-  /* ── pixel tree in the hero ── */
+  /* ── pixel tree in the hero (click it to take it apart) ── */
+  var tree, treeTag;
+  function setTreeLabels() {
+    if (!tree) return;
+    var open = tree.classList.contains('is-apart');
+    tree.setAttribute('aria-label', isTr()
+      ? (open ? 'Çam ağacını topla' : 'Çam ağacını parçalarına ayır')
+      : (open ? 'Put the tree back together' : 'Take the tree apart'));
+    if (treeTag) treeTag.textContent = isTr() ? 'MONTAJ MODU' : 'ASSEMBLY MODE';
+  }
+
   function addTree() {
     var hero = document.querySelector('.hero');
     if (!hero) return;
     var rows = [[5, 1], [4, 3], [3, 5], [4, 3], [3, 5], [2, 7], [3, 5], [2, 7], [1, 9], [0, 11]];
-    var px = 12, svg = '';
-    svg += '<rect class="xt-star" x="60" y="0" width="12" height="12" fill="#FFD84D"/>';
+    var px = 12, n = rows.length, gap = 8, lift = 14, svg = '';
+    function part(cls, x, y, w, h, fill, dx, dy, order) {
+      return '<rect class="xt-part ' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
+        '" fill="' + fill + '" style="--dx:' + dx + 'px;--dy:' + dy + 'px;--d:' + (order * 28) + 'ms"/>';
+    }
+    function rowDy(i) { return -(lift + (n - 1 - i) * gap); }
+    svg += '<line class="xt-axis" x1="66" y1="-112" x2="66" y2="150"/>';
+    svg += part('xt-trunk', 60, 132, 12, 24, '#7A4A22', 0, 0, 0);
     rows.forEach(function (r, i) {
-      svg += '<rect x="' + (r[0] * px) + '" y="' + (12 + i * px) + '" width="' + (r[1] * px) + '" height="' + px + '" fill="' + (i % 2 ? '#0A5C39' : '#0E7A4B') + '"/>';
+      svg += part('xt-row', r[0] * px, 12 + i * px, r[1] * px, px, i % 2 ? '#0A5C39' : '#0E7A4B', 0, rowDy(i), n - i);
     });
-    svg += '<rect x="60" y="132" width="12" height="24" fill="#7A4A22"/>';
     var lights = [[48, 36, '#E5282A'], [72, 60, '#FFD84D'], [36, 72, '#8CCBFF'], [84, 84, '#FF95F2'],
                   [24, 96, '#FFD84D'], [60, 96, '#E5282A'], [96, 108, '#8CCBFF'], [12, 120, '#FF95F2'],
                   [48, 120, '#FFD84D'], [108, 120, '#E5282A']];
-    lights.forEach(function (l) {
-      svg += '<rect class="xt-light" x="' + l[0] + '" y="' + l[1] + '" width="12" height="12" fill="' + l[2] + '"/>';
+    lights.forEach(function (l, k) {
+      var i = (l[1] - 12) / px;
+      var side = l[0] < 60 ? -1 : 1;
+      svg += part('xt-light', l[0], l[1], 12, 12, l[2], side * (34 + (k % 3) * 8), rowDy(i) - 4, n - i + 2);
     });
+    svg += part('xt-star', 60, 0, 12, 12, '#FFD84D', 0, rowDy(0) - 22, n + 3);
+    svg += '<text class="xt-tag" x="66" y="-122" text-anchor="middle"></text>';
+    svg += '<rect class="xt-hit" x="-6" y="-6" width="144" height="168" fill="transparent"/>';
     var wrap = document.createElement('div');
-    wrap.innerHTML = '<svg class="xmas-tree" viewBox="0 0 132 156" aria-hidden="true" shape-rendering="crispEdges">' + svg + '</svg>';
-    hero.appendChild(wrap.firstChild);
+    wrap.innerHTML = '<svg class="xmas-tree" viewBox="0 0 132 156" role="button" tabindex="0" shape-rendering="crispEdges">' + svg + '</svg>';
+    tree = wrap.firstChild;
+    treeTag = tree.querySelector('.xt-tag');
+    function flip() {
+      tree.classList.toggle('is-apart');
+      tree.setAttribute('aria-pressed', tree.classList.contains('is-apart') ? 'true' : 'false');
+      setTreeLabels();
+    }
+    tree.addEventListener('click', flip);
+    tree.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+    });
+    hero.appendChild(tree);
+    setTreeLabels();
   }
 
   /* ── festive ticker + footer toggle ── */
@@ -149,7 +181,7 @@
     addToggle();
     if (snowOn) startSnow();
     /* follow the EN / TR switch */
-    new MutationObserver(function () { setTicker(); setToggleLabel(); })
+    new MutationObserver(function () { setTicker(); setToggleLabel(); setTreeLabels(); })
       .observe(root, { attributes: true, attributeFilter: ['lang'] });
   }
 

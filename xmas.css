@@ -139,13 +139,43 @@ html.xmas .hd-form::after {
   position: absolute;
   right: 9%; bottom: 0;
   width: 132px; height: 156px;
+  overflow: visible;
   image-rendering: pixelated;
-  pointer-events: none;
-  z-index: 1;
+  cursor: pointer;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; -webkit-user-select: none;
 }
+.xmas-tree:focus { outline: none; }
+.xmas-tree:focus-visible .xt-row { stroke: var(--gold); stroke-width: 2; }
+.xmas-tree:not(.is-apart):hover { animation: xmasWiggle .5s steps(4) 1; }
+@keyframes xmasWiggle { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+.xmas-tree { transform-origin: 50% 100%; }
+
+/* every piece slides out to its exploded-view position */
+.xmas-tree .xt-part {
+  transition: transform .5s cubic-bezier(.34,1.56,.64,1);
+  transition-delay: var(--d, 0ms);
+}
+.xmas-tree.is-apart .xt-part { transform: translate(var(--dx, 0px), var(--dy, 0px)); }
+
+.xmas-tree .xt-axis {
+  stroke: rgba(255,255,255,.55); stroke-width: 2;
+  stroke-dasharray: 4 6;
+  opacity: 0; transition: opacity .3s ease;
+}
+.xmas-tree .xt-tag {
+  font-family: var(--pixel); font-size: 11px;
+  fill: var(--gold);
+  opacity: 0; transition: opacity .3s ease;
+}
+.xmas-tree.is-apart .xt-axis { opacity: 1; animation: xmasAxis 1s linear infinite; }
+.xmas-tree.is-apart .xt-tag { opacity: 1; transition-delay: .45s; animation: xmasStar 1s steps(2) infinite; }
+@keyframes xmasAxis { to { stroke-dashoffset: -10; } }
+
 .xmas-tree .xt-light { animation: xmasBlink 1.2s steps(1) infinite; }
 .xmas-tree .xt-light:nth-of-type(odd) { animation-delay: .6s; }
-.xmas-tree .xt-star { animation: xmasStar 1.4s steps(2) infinite; transform-origin: 50% 8%; }
+.xmas-tree .xt-star { animation: xmasStar 1.4s steps(2) infinite; }
 @keyframes xmasStar { 50% { opacity: .55; } }
 
 .xmas-toggle {
@@ -166,6 +196,7 @@ html.xmas .hd-form::after {
 
 @media (prefers-reduced-motion: reduce) {
   html.xmas .color-strip, html.xmas header::after,
-  .xmas-tree .xt-light, .xmas-tree .xt-star { animation: none !important; }
+  .xmas-tree .xt-light, .xmas-tree .xt-star, .xmas-tree, .xmas-tree .xt-axis, .xmas-tree .xt-tag { animation: none !important; }
+  .xmas-tree .xt-part { transition: none !important; }
   .xmas-snow { display: none; }
 }
