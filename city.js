@@ -29,15 +29,17 @@
     var xmas = document.documentElement.classList.contains('xmas');
     var W = hero.clientWidth, H = hero.clientHeight;
     var u = W < 768 ? 4 : 6, fh = 2 * u;
+    var road = 2 * u, G = H - road;   /* G is the pavement line, the street runs below it */
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var hr = hero.getBoundingClientRect();
     var h1 = hero.querySelector('h1');
     var tr = h1 ? h1.getBoundingClientRect() : { left: hr.left, right: hr.right, bottom: hr.top + H * .6 };
     var tL = tr.left - hr.left - 3 * u, tR = tr.right - hr.left + 3 * u;
-    var lowMax = H - (tr.bottom - hr.top) - 3 * u, highMax = H * 0.6;
+    var lowMax = G - (tr.bottom - hr.top) - 3 * u, highMax = H * 0.6;
     /* the town square: around the holiday tree when there is one */
     var small = W < 768;
     var tree = hero.querySelector('.xmas-tree'), cL, cR;
-    if (tree) { var t = tree.getBoundingClientRect(); cL = t.left - hr.left - 2 * u; cR = t.right - hr.left + 2 * u; }
+    if (tree) { tree.style.bottom = road + 'px'; var t = tree.getBoundingClientRect(); cL = t.left - hr.left - 2 * u; cR = t.right - hr.left + 2 * u; }
     else { cR = Math.round(W * (small ? 0.95 : 0.9)); cL = cR - 10 * u; }
     var stallW = 7 * u, stallGap = 2 * u;
     var stalls = small ? 2 : 4;
@@ -77,13 +79,37 @@
       return s;
     }
     function eaves(x0, y, w) { return xmas ? bulbs(x0 + u / 4, y, w, u) : ''; }
-    function person(px, coat) {
-      return rect(px, H - 2.1 * u, u * 0.6, u * 0.6, '#F2C9A0') + rect(px - u * 0.1, H - 1.5 * u, u * 0.8, u * 0.9, coat) +
-             rect(px, H - 0.6 * u, u * 0.6, u * 0.6, '#151F45');
+    function person(px, coat, mode) {
+      var p = rect(px, G - 2.1 * u, u * 0.6, u * 0.6, '#F2C9A0') + rect(px - u * 0.1, G - 1.5 * u, u * 0.8, u * 0.9, coat);
+      if (xmas) p += rect(px, G - 2.35 * u, u * 0.6, u * 0.3, '#E5282A') + rect(px + u * 0.45, G - 2.55 * u, u * 0.25, u * 0.25, '#FFFFFF');
+      p += rect(px, G - 0.6 * u, u * 0.25, u * 0.6, '#151F45', mode === 'walk' ? 'cw-leg' : '') +
+           rect(px + u * 0.35, G - 0.6 * u, u * 0.25, u * 0.6, '#151F45', mode === 'walk' ? 'cw-leg cw-leg2' : '');
+      if (mode === 'eat') p += rect(px + u * 0.75, G - 1.25 * u, u * 0.45, u * 0.45, GOODS[Math.floor(r() * GOODS.length)], 'cw-food', '--b:' + (r() * 1.5).toFixed(2) + 's');
+      return p;
+    }
+    function walker(from, to, coat, secs) {
+      if (calm) return person((from + to) / 2, coat);
+      return '<g class="cw" style="--from:' + Math.round(from) + 'px;--to:' + Math.round(to) + 'px;--t:' + secs + 's;--b:-' + (r() * secs).toFixed(1) + 's">' +
+        person(0, coat, 'walk') + '</g>';
+    }
+    function car(c) {
+      var COL = ['#E5282A', '#8CCBFF', '#FFD84D', '#C6FF00', '#FF95F2'], col = COL[c % COL.length];
+      var left = c % 2 === 1, y = left ? H - u * 0.95 : H - u * 0.2, secs = 15 + c * 4;
+      var b = rect(0, -1.9 * u, 7 * u, 1.3 * u, col) + rect(1.5 * u, -3 * u, 3.5 * u, 1.2 * u, col) +
+        rect(2 * u, -2.8 * u, 1.1 * u, 0.8 * u, '#BFE3FF') + rect(3.4 * u, -2.8 * u, 1.1 * u, 0.8 * u, '#BFE3FF') +
+        rect(1 * u, -0.9 * u, 1.1 * u, 0.9 * u, '#0D1330') + rect(4.9 * u, -0.9 * u, 1.1 * u, 0.9 * u, '#0D1330') +
+        rect(6.6 * u, -1.6 * u, 0.4 * u, 0.5 * u, '#FFD84D') + rect(7 * u, -1.7 * u, 2.4 * u, 0.7 * u, 'rgba(255,216,77,.28)') +
+        rect(0, -1.6 * u, 0.3 * u, 0.5 * u, '#7A1010');
+      if (xmas) b += rect(1.5 * u, -3.25 * u, 3.5 * u, 0.3 * u, SNOW);
+      if (xmas && c === 0) b += rect(1.2 * u, -3.9 * u, 4.2 * u, 0.7 * u, '#0E7A4B') + rect(5.4 * u, -3.8 * u, 0.6 * u, 0.5 * u, '#7A4A22');
+      var from = left ? W + 12 * u : -12 * u, to = left ? -12 * u : W + 12 * u;
+      var inner = '<g transform="translate(0,' + y + ')' + (left ? ' scale(-1,1)' : '') + '">' + b + '</g>';
+      if (calm) return '<g transform="translate(' + Math.round(W * (0.15 + c * 0.22)) + ',0)">' + inner + '</g>';
+      return '<g class="cc" style="--from:' + from + 'px;--to:' + to + 'px;--t:' + secs + 's;--b:-' + (c * 6.3 + 2).toFixed(1) + 's">' + inner + '</g>';
     }
     function lamp(lx, hgt) {
-      return '<circle cx="' + (lx + u / 4) + '" cy="' + (H - hgt) + '" r="' + (2.6 * u) + '" fill="rgba(255,216,77,.2)"/>' +
-             rect(lx, H - hgt, u / 2, hgt, '#B8C0DC') + rect(lx - u / 4, H - hgt - u / 2, u, u, '#FFD84D');
+      return '<circle cx="' + (lx + u / 4) + '" cy="' + (G - hgt) + '" r="' + (2.6 * u) + '" fill="rgba(255,216,77,.2)"/>' +
+             rect(lx, G - hgt, u / 2, hgt, '#B8C0DC') + rect(lx - u / 4, G - hgt - u / 2, u, u, '#FFD84D');
     }
 
     while (x < W - 5 * u) {
@@ -140,16 +166,16 @@
         }
         g += part(floors, cap);
       }
-      out += '<g class="cb' + (first ? ' is-new' : '') + '" transform="translate(' + Math.round(x) + ',' + H + ')">' +
+      out += '<g class="cb' + (first ? ' is-new' : '') + '" transform="translate(' + Math.round(x) + ',' + G + ')">' +
         rect(-u, -top, w + 2 * u, top, 'transparent') + g + '</g>';
       n++;
       x += w + (r() < 0.35 ? 2 * u : u);
     }
-    if (xmas) out += rect(0, H - u / 2, W, u / 2, SNOW);
+    if (xmas) out += rect(0, G - u / 2, W, u / 2, SNOW);
 
     /* ── the square and its market ── */
     var sq = '', k2;
-    for (k2 = 0; sqL + k2 * u < sqR; k2++) sq += rect(sqL + k2 * u, H - u / 2, u, u / 2, k2 % 2 ? '#DED3BA' : '#B8C0DC');
+    for (k2 = 0; sqL + k2 * u < sqR; k2++) sq += rect(sqL + k2 * u, G - u / 2, u, u / 2, k2 % 2 ? '#DED3BA' : '#B8C0DC');
     var lampH = 9 * u, lampA = sqL + u / 2, lampB = cL - u * 1.5;
     if (stalls > 0) {
       sq += lamp(lampA, lampH) + lamp(lampB, lampH);
@@ -157,7 +183,7 @@
       var span = lampB - lampA, count = Math.max(6, Math.round(span / (1.6 * u)));
       for (k2 = 1; k2 < count; k2++) {
         var tt = k2 / count, sag = 1.6 * u * 4 * tt * (1 - tt);
-        sq += rect(lampA + span * tt, H - lampH + u / 2 + sag, u * 0.6, u * 0.6, BULB[k2 % BULB.length], 'cb-blink', '--b:' + ((k2 % 5) * 0.35).toFixed(2) + 's');
+        sq += rect(lampA + span * tt, G - lampH + u / 2 + sag, u * 0.6, u * 0.6, BULB[k2 % BULB.length], 'cb-blink', '--b:' + ((k2 % 5) * 0.35).toFixed(2) + 's');
       }
     }
     out += sq;
@@ -179,21 +205,32 @@
       if (xmas) aw += rect(-u / 2, -6.2 * u, stallW + u, u / 2, SNOW);
       st += part(1, aw);
       st += part(2, bulbs(-u / 4, -3.9 * u, stallW + u / 2, u));
-      out += '<g class="cb' + (first ? ' is-new' : '') + '" transform="translate(' + Math.round(sx) + ',' + H + ')">' +
+      out += '<g class="cb' + (first ? ' is-new' : '') + '" transform="translate(' + Math.round(sx) + ',' + G + ')">' +
         rect(-u, -6.5 * u, stallW + 2 * u, 6.5 * u, 'transparent') + st + '</g>';
     }
-    /* a few visitors */
-    var COATS = ['#E5282A', '#8CCBFF', '#FF95F2', '#B8F23C', '#FFD84D'];
-    for (k2 = 0; k2 < stalls + 1; k2++) {
-      out += person(sqL + 1.2 * u + k2 * (stallW + stallGap) + (k2 % 2) * u * 0.8, COATS[k2 % COATS.length]);
-      if (!small && k2 % 2 === 0) out += person(sqL + 2.4 * u + k2 * (stallW + stallGap), COATS[(k2 + 2) % COATS.length]);
+    /* visitors: some eat at the stalls, others stroll */
+    var COATS = ['#E5282A', '#8CCBFF', '#FF95F2', '#B8F23C', '#FFD84D', '#F2EDE2'];
+    for (k2 = 0; k2 < stalls; k2++) {
+      var ex = sqL + 2.5 * u + k2 * (stallW + stallGap);
+      out += person(ex + 1.5 * u, COATS[k2 % COATS.length], 'eat');
+      if (!small && k2 % 2 === 0) out += person(ex + 4.6 * u, COATS[(k2 + 3) % COATS.length], 'eat');
+    }
+    var strollers = small ? 2 : 4;
+    for (k2 = 0; k2 < strollers; k2++) {
+      out += walker(sqL + u, Math.max(sqL + 6 * u, cL - 2 * u), COATS[(k2 + 1) % COATS.length], 11 + k2 * 4);
+    }
+    var passers = small ? 1 : Math.max(3, Math.round(W / 280));
+    for (k2 = 0; k2 < passers; k2++) {
+      var pa = (W / passers) * k2 + 2 * u, pb = Math.min(pa + W / passers + 10 * u, W - 2 * u);
+      if (pa < sqL) pb = Math.min(pb, sqL + 4 * u);
+      out += walker(pa, pb, COATS[(k2 + 2) % COATS.length], 18 + (k2 % 3) * 5);
     }
     if (!tree) {
       /* off season the square gets the chip logo on a plinth */
       var mx = (cL + cR) / 2;
-      out += rect(mx - 2 * u, H - 2 * u, 4 * u, 2 * u, '#B8C0DC') + rect(mx - 1.5 * u, H - 5 * u, 3 * u, 3 * u, '#C6FF00') +
-             rect(mx - u, H - 4.5 * u, u * 0.7, u * 0.7, '#1E2A5E') + rect(mx + u * 0.3, H - 4.5 * u, u * 0.7, u * 0.7, '#1E2A5E') +
-             rect(mx - u * 0.35, H - 3.6 * u, u * 0.7, u * 0.7, '#1E2A5E');
+      out += rect(mx - 2 * u, G - 2 * u, 4 * u, 2 * u, '#B8C0DC') + rect(mx - 1.5 * u, G - 5 * u, 3 * u, 3 * u, '#C6FF00') +
+             rect(mx - u, G - 4.5 * u, u * 0.7, u * 0.7, '#1E2A5E') + rect(mx + u * 0.3, G - 4.5 * u, u * 0.7, u * 0.7, '#1E2A5E') +
+             rect(mx - u * 0.35, G - 3.6 * u, u * 0.7, u * 0.7, '#1E2A5E');
     }
 
     svg = document.createElementNS(NS, 'svg');
@@ -202,6 +239,12 @@
     svg.setAttribute('preserveAspectRatio', 'none');
     svg.setAttribute('shape-rendering', 'crispEdges');
     svg.setAttribute('aria-hidden', 'true');
+    var street = rect(0, G, W, road, '#10183A') + rect(0, G, W, Math.max(1, u / 4), '#5567B5');
+    for (k2 = 0; k2 * 5 * u < W; k2++) street += rect(k2 * 5 * u + u, G + road / 2, 2 * u, Math.max(1, u / 4), 'rgba(242,237,226,.55)');
+    var traffic = '', cars = small ? 2 : (W > 1500 ? 5 : 4);
+    for (k2 = 1; k2 < cars; k2 += 2) traffic += car(k2);
+    for (k2 = 0; k2 < cars; k2 += 2) traffic += car(k2);
+    out = street + out + traffic;
     var glowH = Math.round(H * 0.42);
     svg.innerHTML = '<defs><linearGradient id="cityGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC85A" stop-opacity="0"/>' +
       '<stop offset="1" stop-color="#FFC85A" stop-opacity="' + (xmas ? 0.3 : 0.16) + '"/></linearGradient></defs>' +

@@ -176,6 +176,10 @@ html.xmas .hd-form::after {
 .xmas-tree .xt-light { animation: xmasBlink 1.2s steps(1) infinite; }
 .xmas-tree .xt-light:nth-of-type(odd) { animation-delay: .6s; }
 .xmas-tree .xt-star { animation: xmasStar 1.4s steps(2) infinite; }
+.xmas-tree .xt-mini { animation-duration: .9s; }
+.xmas-tree .xt-mini:nth-of-type(3n) { animation-delay: .3s; }
+.xmas-tree .xt-glow { animation: xmasGlow 1.4s ease-in-out infinite; }
+@keyframes xmasGlow { 50% { opacity: .35; } }
 @keyframes xmasStar { 50% { opacity: .55; } }
 
 .xmas-toggle {
@@ -196,7 +200,7 @@ html.xmas .hd-form::after {
 
 @media (prefers-reduced-motion: reduce) {
   html.xmas .color-strip, html.xmas header::after,
-  .xmas-tree .xt-light, .xmas-tree .xt-star, .xmas-tree, .xmas-tree .xt-axis, .xmas-tree .xt-tag { animation: none !important; }
+  .xmas-tree .xt-light, .xmas-tree .xt-star, .xmas-tree .xt-glow, .xmas-tree, .xmas-tree .xt-axis, .xmas-tree .xt-tag { animation: none !important; }
   .xmas-tree .xt-part { transition: none !important; }
   .xmas-snow { display: none; }
 }

@@ -122,6 +122,15 @@
       var side = l[0] < 60 ? -1 : 1;
       svg += part('xt-light', l[0], l[1], 12, 12, l[2], side * (34 + (k % 3) * 8), rowDy(i) - 4, n - i + 2);
     });
+    /* fairy lights strung along every branch */
+    var mini = ['#FFD84D', '#E5282A', '#8CCBFF', '#FF95F2', '#FFFFFF'], mk = 0;
+    rows.forEach(function (r, i) {
+      if (i === 0) return;
+      for (var bx = r[0] * px + (i % 2 ? 3 : 15); bx < (r[0] + r[1]) * px - 6; bx += 24, mk++) {
+        svg += part('xt-light xt-mini', bx, 12 + i * px + 3, 6, 6, mini[mk % mini.length], 0, rowDy(i), n - i + 1);
+      }
+    });
+    svg += '<circle class="xt-part xt-glow" cx="66" cy="6" r="17" fill="rgba(255,216,77,.3)" style="--dx:0px;--dy:' + (rowDy(0) - 22) + 'px;--d:' + ((n + 3) * 28) + 'ms"/>';
     svg += part('xt-star', 60, 0, 12, 12, '#FFD84D', 0, rowDy(0) - 22, n + 3);
     svg += '<text class="xt-tag" x="66" y="-122" text-anchor="middle"></text>';
     svg += '<rect class="xt-hit" x="-6" y="-6" width="144" height="168" fill="transparent"/>';
