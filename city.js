@@ -34,14 +34,24 @@
     var tr = h1 ? h1.getBoundingClientRect() : { left: hr.left, right: hr.right, bottom: hr.top + H * .6 };
     var tL = tr.left - hr.left - 3 * u, tR = tr.right - hr.left + 3 * u;
     var lowMax = H - (tr.bottom - hr.top) - 3 * u, highMax = H * 0.6;
-    var tree = hero.querySelector('.xmas-tree'), gL = -1, gR = -1;
-    if (tree) { var t = tree.getBoundingClientRect(); gL = t.left - hr.left - 2 * u; gR = t.right - hr.left + 2 * u; }
+    /* the town square: around the holiday tree when there is one */
+    var small = W < 768;
+    var tree = hero.querySelector('.xmas-tree'), cL, cR;
+    if (tree) { var t = tree.getBoundingClientRect(); cL = t.left - hr.left - 2 * u; cR = t.right - hr.left + 2 * u; }
+    else { cR = Math.round(W * (small ? 0.95 : 0.9)); cL = cR - 10 * u; }
+    var stallW = 7 * u, stallGap = 2 * u;
+    var stalls = small ? 2 : 4;
+    var sqL = Math.max(u, cL - stalls * (stallW + stallGap) - 3 * u);
+    stalls = Math.max(0, Math.floor((cL - sqL - 3 * u) / (stallW + stallGap)));
+    var sqR = Math.min(W, cR + (small ? 0 : 3 * u));
 
     var r = rng(11);
     var WALL = ['#2D3E80', '#3A4C96', '#26346F', '#34468C'];
     var LIT = xmas ? ['#FFD84D', '#FFD84D', '#FFD84D', '#E5282A', '#B8F23C', '#8CCBFF']
                    : ['#FFD84D', '#FFD84D', '#FFD84D', '#C6FF00', '#FF95F2', '#8CCBFF'];
     var DARK = '#18224D', CAP = '#5567B5', SNOW = '#FFFFFF';
+    var BULB = xmas ? ['#E5282A', '#FFD84D', '#B8F23C', '#8CCBFF', '#FF95F2'] : ['#FFD84D', '#FFE9A0'];
+    var litRate = xmas ? 0.84 : 0.6;
     var kinds = ['tower', 'house', 'office', 'mast', 'tower', 'office', 'house', 'tower', 'office', 'tower'];
     var out = '', idx = 0, n = 0, x = u, signed = false;
 
@@ -51,19 +61,36 @@
     function windows(w, y, wall) {
       var s = rect(0, y, w, fh, wall);
       for (var wx = u; wx + u <= w - u + 0.01; wx += 2 * u) {
-        var on = r() < 0.6, blink = on && r() < 0.14;
+        var on = r() < litRate, blink = on && r() < 0.14;
         s += rect(wx, y + u / 2, u, u, on ? LIT[Math.floor(r() * LIT.length)] : DARK,
           blink ? 'cb-blink' : '', blink ? '--b:' + (r() * 3).toFixed(2) + 's' : '');
       }
       return s;
     }
     function snowCap(x0, y, w) { return xmas ? rect(x0 - u / 2, y - u / 2, w + u, u / 2 + 1, SNOW) : ''; }
+    /* a row of fairy lights hanging from an edge */
+    function bulbs(x0, y, w, step) {
+      var s = '', k = 0;
+      for (var bx = x0; bx <= x0 + w - u / 2 + 0.01; bx += step, k++) {
+        s += rect(bx, y, u / 2, u / 2, BULB[k % BULB.length], 'cb-blink', '--b:' + ((k % 4) * 0.45 + r() * 0.3).toFixed(2) + 's');
+      }
+      return s;
+    }
+    function eaves(x0, y, w) { return xmas ? bulbs(x0 + u / 4, y, w, u) : ''; }
+    function person(px, coat) {
+      return rect(px, H - 2.1 * u, u * 0.6, u * 0.6, '#F2C9A0') + rect(px - u * 0.1, H - 1.5 * u, u * 0.8, u * 0.9, coat) +
+             rect(px, H - 0.6 * u, u * 0.6, u * 0.6, '#151F45');
+    }
+    function lamp(lx, hgt) {
+      return '<circle cx="' + (lx + u / 4) + '" cy="' + (H - hgt) + '" r="' + (2.6 * u) + '" fill="rgba(255,216,77,.2)"/>' +
+             rect(lx, H - hgt, u / 2, hgt, '#B8C0DC') + rect(lx - u / 4, H - hgt - u / 2, u, u, '#FFD84D');
+    }
 
     while (x < W - 5 * u) {
       var kind = kinds[idx % kinds.length]; idx++;
       var wU = kind === 'house' ? 7 : kind === 'office' ? 11 + 2 * Math.floor(r() * 3) : kind === 'mast' ? 3 : 5 + 2 * Math.floor(r() * 2);
       var w = wU * u;
-      if (gL >= 0 && x + w > gL && x < gR) { x = gR; continue; }
+      if (x + w > sqL && x < sqR) { x = sqR + u; continue; }
       var under = x + w > tL && x < tR;
       var maxFloors = Math.floor(((under ? lowMax : highMax) - 4 * u) / fh);
       if (maxFloors < 1) { x += w + u; continue; }
@@ -76,7 +103,7 @@
         g += part(0, body);
         var roof = '';
         for (i = 0; i < 3; i++) roof += rect(i * u - u / 2, -fh - (i + 1) * u, w + u - 2 * i * u, u, xmas && i === 2 ? SNOW : '#E5282A');
-        roof += rect(5 * u, -fh - 4 * u, u, 2 * u, '#7A4A22') + (xmas ? rect(5 * u - 1, -fh - 4 * u - 2, u + 2, 3, SNOW) : '');
+        roof += eaves(0, -fh, w - u / 2) + rect(5 * u, -fh - 4 * u, u, 2 * u, '#7A4A22') + (xmas ? rect(5 * u - 1, -fh - 4 * u - 2, u + 2, 3, SNOW) : '');
         g += part(1, roof);
         top = fh + 4 * u;
       } else if (kind === 'mast') {
@@ -100,7 +127,7 @@
         var ry = -floors * fh, cap = rect(-u / 2, ry - u / 2, w + u, u / 2, CAP);
         if (kind === 'tower') {
           cap += rect(w / 2 - u / 2, ry - u / 2 - 2 * u, u, 2 * u, '#B8C0DC') +
-                 rect(w / 2 - u / 2, ry - u / 2 - 3 * u, u, u, '#E5282A', 'cb-beacon') + snowCap(0, ry - u / 2, w);
+                 rect(w / 2 - u / 2, ry - u / 2 - 3 * u, u, u, '#E5282A', 'cb-beacon') + snowCap(0, ry - u / 2, w) + eaves(0, ry, w - u / 2);
           top = floors * fh + 4 * u;
         } else if (!signed && !under && floors >= 2) {
           signed = true;
@@ -108,7 +135,7 @@
                  '<text class="cb-sign" x="' + (w / 2) + '" y="' + (ry - u / 2 - u * 0.45) + '" text-anchor="middle" font-size="' + (u * 1.5) + '">LAB</text>';
           top = floors * fh + 3 * u;
         } else {
-          cap += rect(u, ry - u / 2 - u * 1.5, 2 * u, u * 1.5, '#8A95C4') + rect(w - 3 * u, ry - u / 2 - u, u, u, '#8A95C4') + snowCap(0, ry - u / 2, w);
+          cap += rect(u, ry - u / 2 - u * 1.5, 2 * u, u * 1.5, '#8A95C4') + rect(w - 3 * u, ry - u / 2 - u, u, u, '#8A95C4') + snowCap(0, ry - u / 2, w) + eaves(0, ry, w - u / 2);
           top = floors * fh + 2.5 * u;
         }
         g += part(floors, cap);
@@ -120,13 +147,65 @@
     }
     if (xmas) out += rect(0, H - u / 2, W, u / 2, SNOW);
 
+    /* ── the square and its market ── */
+    var sq = '', k2;
+    for (k2 = 0; sqL + k2 * u < sqR; k2++) sq += rect(sqL + k2 * u, H - u / 2, u, u / 2, k2 % 2 ? '#DED3BA' : '#B8C0DC');
+    var lampH = 9 * u, lampA = sqL + u / 2, lampB = cL - u * 1.5;
+    if (stalls > 0) {
+      sq += lamp(lampA, lampH) + lamp(lampB, lampH);
+      /* festoon lights strung between the two lamps */
+      var span = lampB - lampA, count = Math.max(6, Math.round(span / (1.6 * u)));
+      for (k2 = 1; k2 < count; k2++) {
+        var tt = k2 / count, sag = 1.6 * u * 4 * tt * (1 - tt);
+        sq += rect(lampA + span * tt, H - lampH + u / 2 + sag, u * 0.6, u * 0.6, BULB[k2 % BULB.length], 'cb-blink', '--b:' + ((k2 % 5) * 0.35).toFixed(2) + 's');
+      }
+    }
+    out += sq;
+    var AWN = xmas ? [['#E5282A', '#FFFFFF'], ['#0E7A4B', '#FFFFFF'], ['#E5282A', '#FFD84D'], ['#0E7A4B', '#FFD84D']]
+                   : [['#C6FF00', '#FFFFFF'], ['#FF95F2', '#FFFFFF'], ['#8CCBFF', '#FFFFFF'], ['#FFD84D', '#FFFFFF']];
+    var GOODS = ['#FFD84D', '#FF95F2', '#8CCBFF', '#E5282A', '#B8F23C'];
+    for (var s2 = 0; s2 < stalls; s2++) {
+      var sx = sqL + 2.5 * u + s2 * (stallW + stallGap), a = AWN[s2 % AWN.length], st = '', aw = '';
+      /* lit interior, posts, counter and what is on sale */
+      var base = rect(u / 2, -4.5 * u, stallW - u, 2.5 * u, '#FFD84D') + rect(0, -4.5 * u, u / 2, 4.5 * u, '#7A4A22') +
+                 rect(stallW - u / 2, -4.5 * u, u / 2, 4.5 * u, '#7A4A22') + rect(0, -2 * u, stallW, 2 * u, '#9A6234') +
+                 rect(0, -2 * u, stallW, u / 2, '#7A4A22');
+      for (k2 = 0; k2 < 4; k2++) base += rect(u + k2 * 1.4 * u, -2.6 * u, u * 0.7, u * 0.6, GOODS[(s2 + k2) % GOODS.length]);
+      st += part(0, base);
+      for (k2 = 0; k2 < 8; k2++) {
+        aw += rect(-u / 2 + k2 * u, -5.8 * u, u, u * 1.3, a[k2 % 2]);
+        if (k2 % 2 === 0) aw += rect(-u / 2 + k2 * u, -4.5 * u, u, u / 2, a[0]);
+      }
+      if (xmas) aw += rect(-u / 2, -6.2 * u, stallW + u, u / 2, SNOW);
+      st += part(1, aw);
+      st += part(2, bulbs(-u / 4, -3.9 * u, stallW + u / 2, u));
+      out += '<g class="cb' + (first ? ' is-new' : '') + '" transform="translate(' + Math.round(sx) + ',' + H + ')">' +
+        rect(-u, -6.5 * u, stallW + 2 * u, 6.5 * u, 'transparent') + st + '</g>';
+    }
+    /* a few visitors */
+    var COATS = ['#E5282A', '#8CCBFF', '#FF95F2', '#B8F23C', '#FFD84D'];
+    for (k2 = 0; k2 < stalls + 1; k2++) {
+      out += person(sqL + 1.2 * u + k2 * (stallW + stallGap) + (k2 % 2) * u * 0.8, COATS[k2 % COATS.length]);
+      if (!small && k2 % 2 === 0) out += person(sqL + 2.4 * u + k2 * (stallW + stallGap), COATS[(k2 + 2) % COATS.length]);
+    }
+    if (!tree) {
+      /* off season the square gets the chip logo on a plinth */
+      var mx = (cL + cR) / 2;
+      out += rect(mx - 2 * u, H - 2 * u, 4 * u, 2 * u, '#B8C0DC') + rect(mx - 1.5 * u, H - 5 * u, 3 * u, 3 * u, '#C6FF00') +
+             rect(mx - u, H - 4.5 * u, u * 0.7, u * 0.7, '#1E2A5E') + rect(mx + u * 0.3, H - 4.5 * u, u * 0.7, u * 0.7, '#1E2A5E') +
+             rect(mx - u * 0.35, H - 3.6 * u, u * 0.7, u * 0.7, '#1E2A5E');
+    }
+
     svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'hero-city');
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.setAttribute('preserveAspectRatio', 'none');
     svg.setAttribute('shape-rendering', 'crispEdges');
     svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = out;
+    var glowH = Math.round(H * 0.42);
+    svg.innerHTML = '<defs><linearGradient id="cityGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC85A" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="#FFC85A" stop-opacity="' + (xmas ? 0.3 : 0.16) + '"/></linearGradient></defs>' +
+      '<rect x="0" y="' + (H - glowH) + '" width="' + W + '" height="' + glowH + '" fill="url(#cityGlow)"/>' + out;
     svg.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.cb') : null;
       if (b) b.classList.toggle('is-apart');
