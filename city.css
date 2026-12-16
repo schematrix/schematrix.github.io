@@ -36,7 +36,7 @@
 .hero-city .cb-sig { opacity: 0; animation: citySig 1.8s steps(1) infinite; animation-delay: var(--b, 0s); }
 @keyframes citySig { 0%, 45% { opacity: 1; } 46%, 100% { opacity: 0; } }
 
-/* people and traffic */
+/* people */
 .hero-city .cw { animation: cityWalk var(--t, 14s) linear infinite alternate; animation-delay: var(--b, 0s); }
 @keyframes cityWalk { from { transform: translateX(var(--from, 0px)); } to { transform: translateX(var(--to, 100px)); } }
 .hero-city .cw-leg { animation: cityStep .5s steps(1) infinite; }
@@ -44,13 +44,11 @@
 @keyframes cityStep { 50% { transform: translateY(-2px); } }
 .hero-city .cw-food { animation: cityEat 1.7s steps(1) infinite; animation-delay: var(--b, 0s); }
 @keyframes cityEat { 0%, 55% { transform: translate(0, 0); } 56%, 100% { transform: translate(-2px, -4px); } }
-.hero-city .cc { animation: cityDrive var(--t, 18s) linear infinite; animation-delay: var(--b, 0s); }
-@keyframes cityDrive { from { transform: translateX(var(--from, -80px)); } to { transform: translateX(var(--to, 2000px)); } }
 
 .hero-city .cb-sign { font-family: var(--pixel); fill: var(--navy); }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-city .cb-part { transition: none !important; }
-  .hero-city .cb-blink, .hero-city .cb-beacon, .hero-city .cw, .hero-city .cw-leg, .hero-city .cw-food, .hero-city .cc { animation: none !important; }
+  .hero-city .cb-blink, .hero-city .cb-beacon, .hero-city .cw, .hero-city .cw-leg, .hero-city .cw-food { animation: none !important; }
   .hero-city .cb-sig { animation: none !important; opacity: 1; }
 }

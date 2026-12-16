@@ -29,7 +29,7 @@
     var xmas = document.documentElement.classList.contains('xmas');
     var W = hero.clientWidth, H = hero.clientHeight;
     var u = W < 768 ? 4 : 6, fh = 2 * u;
-    var road = 2 * u, G = H - road;   /* G is the pavement line, the street runs below it */
+    var G = H;   /* the pavement line */
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var hr = hero.getBoundingClientRect();
     var h1 = hero.querySelector('h1');
@@ -39,7 +39,7 @@
     /* the town square: around the holiday tree when there is one */
     var small = W < 768;
     var tree = hero.querySelector('.xmas-tree'), cL, cR;
-    if (tree) { tree.style.bottom = road + 'px'; var t = tree.getBoundingClientRect(); cL = t.left - hr.left - 2 * u; cR = t.right - hr.left + 2 * u; }
+    if (tree) { var t = tree.getBoundingClientRect(); cL = t.left - hr.left - 2 * u; cR = t.right - hr.left + 2 * u; }
     else { cR = Math.round(W * (small ? 0.95 : 0.9)); cL = cR - 10 * u; }
     var stallW = 7 * u, stallGap = 2 * u;
     var stalls = small ? 2 : 4;
@@ -91,21 +91,6 @@
       if (calm) return person((from + to) / 2, coat);
       return '<g class="cw" style="--from:' + Math.round(from) + 'px;--to:' + Math.round(to) + 'px;--t:' + secs + 's;--b:-' + (r() * secs).toFixed(1) + 's">' +
         person(0, coat, 'walk') + '</g>';
-    }
-    function car(c) {
-      var COL = ['#E5282A', '#8CCBFF', '#FFD84D', '#C6FF00', '#FF95F2'], col = COL[c % COL.length];
-      var left = c % 2 === 1, y = left ? H - u * 0.95 : H - u * 0.2, secs = 15 + c * 4;
-      var b = rect(0, -1.9 * u, 7 * u, 1.3 * u, col) + rect(1.5 * u, -3 * u, 3.5 * u, 1.2 * u, col) +
-        rect(2 * u, -2.8 * u, 1.1 * u, 0.8 * u, '#BFE3FF') + rect(3.4 * u, -2.8 * u, 1.1 * u, 0.8 * u, '#BFE3FF') +
-        rect(1 * u, -0.9 * u, 1.1 * u, 0.9 * u, '#0D1330') + rect(4.9 * u, -0.9 * u, 1.1 * u, 0.9 * u, '#0D1330') +
-        rect(6.6 * u, -1.6 * u, 0.4 * u, 0.5 * u, '#FFD84D') + rect(7 * u, -1.7 * u, 2.4 * u, 0.7 * u, 'rgba(255,216,77,.28)') +
-        rect(0, -1.6 * u, 0.3 * u, 0.5 * u, '#7A1010');
-      if (xmas) b += rect(1.5 * u, -3.25 * u, 3.5 * u, 0.3 * u, SNOW);
-      if (xmas && c === 0) b += rect(1.2 * u, -3.9 * u, 4.2 * u, 0.7 * u, '#0E7A4B') + rect(5.4 * u, -3.8 * u, 0.6 * u, 0.5 * u, '#7A4A22');
-      var from = left ? W + 12 * u : -12 * u, to = left ? -12 * u : W + 12 * u;
-      var inner = '<g transform="translate(0,' + y + ')' + (left ? ' scale(-1,1)' : '') + '">' + b + '</g>';
-      if (calm) return '<g transform="translate(' + Math.round(W * (0.15 + c * 0.22)) + ',0)">' + inner + '</g>';
-      return '<g class="cc" style="--from:' + from + 'px;--to:' + to + 'px;--t:' + secs + 's;--b:-' + (c * 6.3 + 2).toFixed(1) + 's">' + inner + '</g>';
     }
     function lamp(lx, hgt) {
       return '<circle cx="' + (lx + u / 4) + '" cy="' + (G - hgt) + '" r="' + (2.6 * u) + '" fill="rgba(255,216,77,.2)"/>' +
@@ -239,12 +224,6 @@
     svg.setAttribute('preserveAspectRatio', 'none');
     svg.setAttribute('shape-rendering', 'crispEdges');
     svg.setAttribute('aria-hidden', 'true');
-    var street = rect(0, G, W, road, '#10183A') + rect(0, G, W, Math.max(1, u / 4), '#5567B5');
-    for (k2 = 0; k2 * 5 * u < W; k2++) street += rect(k2 * 5 * u + u, G + road / 2, 2 * u, Math.max(1, u / 4), 'rgba(242,237,226,.55)');
-    var traffic = '', cars = small ? 2 : (W > 1500 ? 5 : 4);
-    for (k2 = 1; k2 < cars; k2 += 2) traffic += car(k2);
-    for (k2 = 0; k2 < cars; k2 += 2) traffic += car(k2);
-    out = street + out + traffic;
     var glowH = Math.round(H * 0.42);
     svg.innerHTML = '<defs><linearGradient id="cityGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC85A" stop-opacity="0"/>' +
       '<stop offset="1" stop-color="#FFC85A" stop-opacity="' + (xmas ? 0.3 : 0.16) + '"/></linearGradient></defs>' +
