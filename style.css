@@ -275,8 +275,16 @@ nav a.active {
 }
 @keyframes cursorBlink { 50% { opacity: 0; } }
 
-/* the second half of the slogan, same single colour as the rest */
-.hero-gradient { color: inherit; }
+.hero-gradient {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1.12;
+  color: var(--navy);
+  background: var(--lime);
+  padding: 0 .18em;
+  border-radius: 4px;
+  box-shadow: 6px 6px 0 var(--pink);
+}
 
 /* scrolling ticker under the hero */
 .ticker {

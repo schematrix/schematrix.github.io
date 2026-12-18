@@ -78,6 +78,11 @@ html.xmas .section-label { background: var(--pine); color: #fff; }
 html.xmas .section-label::before { background: var(--gold); }
 
 html.xmas .hero { background-color: #16224F; }
+html.xmas .hero-gradient {
+  background: var(--berry);
+  color: #fff;
+  box-shadow: 6px 6px 0 var(--pine);
+}
 /* keep the headline clear of the tree */
 @media (min-width: 769px) {
   html.xmas .hero h1 { max-width: calc(91vw - 156px - max(36px, (100vw - 1048px) / 2)); }
