@@ -217,8 +217,8 @@
 
       /* Home */
       home_title: "Schematrix | Home",
-      home_meta: "Schematrix - Different technology for different thinkers.",
-      hero_title: "Different technology <span class=\"hero-gradient\">for different thinkers.</span>",
+      home_meta: "Schematrix - Technology the crowd doesn't use.",
+      hero_title: "Technology the crowd <span class=\"hero-gradient\">doesn't use.</span>",
       home_feat_label: "Featured",
       home_feat_title: "Latest Projects",
       home_feat_sub: "A look at what we're building right now.",
@@ -646,8 +646,8 @@
 
       /* Ana Sayfa */
       home_title: "Schematrix | Ana Sayfa",
-      home_meta: "Schematrix - Farklı düşünenler için farklı teknoloji.",
-      hero_title: "Farklı düşünenler için <span class=\"hero-gradient\">farklı teknoloji.</span>",
+      home_meta: "Schematrix - Kalabalığın kullanmadığı teknoloji.",
+      hero_title: "Kalabalığın kullanmadığı <span class=\"hero-gradient\">teknoloji.</span>",
       home_feat_label: "Öne Çıkanlar",
       home_feat_title: "Son Projeler",
       home_feat_sub: "Şu anda ne inşa ettiğimize bir bakış.",
