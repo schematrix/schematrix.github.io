@@ -78,12 +78,13 @@ html.xmas .section-label { background: var(--pine); color: #fff; }
 html.xmas .section-label::before { background: var(--gold); }
 
 html.xmas .hero { background-color: #16224F; }
-html.xmas .hero-gradient {
-  background: var(--berry);
-  color: #fff; -webkit-text-fill-color: #fff;
-  box-shadow: 6px 6px 0 var(--pine);
+/* keep the headline clear of the tree */
+@media (min-width: 769px) {
+  html.xmas .hero h1 { max-width: calc(91vw - 156px - max(36px, (100vw - 1048px) / 2)); }
 }
-html.xmas .hero h1::after { background: var(--gold); }
+@media (max-width: 768px) {
+  html.xmas .hero { padding-bottom: 116px; }
+}
 
 html.xmas .ticker { background: var(--berry); color: #fff; }
 html.xmas .ticker-track span:nth-child(even) { color: var(--gold); }

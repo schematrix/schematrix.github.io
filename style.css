@@ -53,6 +53,7 @@
   --text-sub: #4A4D5E;
   --text-muted: #7D7B86;
   --text-on-navy: #F2EDE2;
+  --pearl: #F1EBDC;
   --text-dim-navy: rgba(242,237,226,.68);
 
   --line: 2px solid var(--navy);
@@ -260,9 +261,7 @@ nav a.active {
   font-weight: 400; line-height: 1.26;
   letter-spacing: .5px;
   text-transform: uppercase;
-  color: var(--text-on-navy);
-  /* retro 3D print offset */
-  text-shadow: 3px 3px 0 var(--tomato), 6px 6px 0 var(--sky);
+  color: var(--pearl);
 }
 
 .hero h1::after {
@@ -271,25 +270,13 @@ nav a.active {
   width: .42em; height: .78em;
   margin-left: .12em;
   vertical-align: -0.06em;
-  background: var(--lime);
+  background: var(--pearl);
   animation: cursorBlink 1.05s steps(1) infinite;
 }
 @keyframes cursorBlink { 50% { opacity: 0; } }
 
-.hero-gradient {
-  color: var(--navy);
-  -webkit-text-fill-color: var(--navy);
-  background: var(--lime);
-  padding: 0 .16em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  box-shadow: 6px 6px 0 var(--pink);
-  border-radius: 4px;
-  text-shadow: none;
-  display: inline-block;
-  white-space: nowrap;
-  line-height: 1.15;
-}
+/* the second half of the slogan, same single colour as the rest */
+.hero-gradient { color: inherit; }
 
 /* scrolling ticker under the hero */
 .ticker {
@@ -913,7 +900,7 @@ footer p {
 
 @media (max-width: 768px) {
   .hero { padding: 64px 0 60px; }
-  .hero h1 { font-size: 26px; letter-spacing: 0; text-shadow: 2px 2px 0 var(--tomato), 4px 4px 0 var(--sky); }
+  .hero h1 { font-size: 26px; letter-spacing: 0; }
   .hero::before { right: 8%; top: 12%; }
   .ticker { font-size: 13px; padding: 9px 0; }
   .page { padding: 52px 0; }
